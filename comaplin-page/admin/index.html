@@ -12,13 +12,13 @@
         <!-- Header -->
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
             <div class="flex items-center gap-3">
-                <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Admin Complaint Dashboard</h2>
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">Admin Complaint Dashboard</h2>
                 <span id="liveBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold bg-green-100 text-green-700">
                     <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                     Live
                 </span>
             </div>
-            <div id="totalCount" class="text-sm font-medium text-gray-600">Total: 0</div>
+            <div id="totalCount" class="text-sm font-semibold text-gray-600">Total: 0</div>
         </div>
 
         <!-- Category Filter Tabs -->
@@ -35,15 +35,15 @@
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Date & Time</th>
-                            <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Name</th>
-                            <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Mobile</th>
-                            <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Email</th>
-                            <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">UID</th>
-                            <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Problem</th>
-                            <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status / Issue</th>
-                            <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Amount / Details</th>
-                            <th class="px-5 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Image</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Date & Time</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Name</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Mobile</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Email</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">UID</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Problem</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status / Issue</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Amount / Details</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Image</th>
                         </tr>
                     </thead>
                     <tbody id="complaintsTableBody" class="bg-white divide-y divide-gray-200">
@@ -55,12 +55,42 @@
             </div>
         </div>
 
-        <!-- Mobile Card View -->
-        <div id="complaintsMobileList" class="md:hidden space-y-3">
-            <div class="bg-white p-4 shadow-sm border border-gray-200 text-center text-sm text-gray-500">
+        <!-- Mobile Line-by-Line Table View -->
+        <div id="complaintsMobileList" class="md:hidden space-y-4">
+            <div class="bg-white p-5 shadow-sm border border-gray-200 text-center text-sm text-gray-500">
                 Connecting to live database...
             </div>
         </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="imageModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+        <div class="bg-white shadow-xl border border-gray-200 w-full max-w-md overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
+                <h3 class="text-sm font-bold text-gray-800">Uploaded Image</h3>
+                <button type="button" id="closeImageX" class="text-gray-500 hover:text-gray-800 p-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-3 bg-gray-100 flex items-center justify-center">
+                <img id="modalImage" src="" alt="Complaint Image" class="max-h-[65vh] w-auto object-contain border border-gray-300 bg-white">
+            </div>
+            <div class="flex items-center gap-2 p-3 border-t border-gray-200 bg-white">
+                <a id="downloadImageBtn" href="#" download="complaint-image.jpg" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2.5 px-4 text-sm font-medium text-center transition">
+                    Download Image
+                </a>
+                <button type="button" id="closeImageBtn" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2.5 px-4 text-sm font-medium transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copy Toast -->
+    <div id="copyToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-medium px-4 py-2 shadow-lg z-50">
+        Copied to clipboard!
     </div>
 
     <script type="module">
@@ -71,10 +101,51 @@
         let db = null;
         let allComplaints = [];
         let currentFilter = 'All';
+        let toastTimer = null;
 
         if (firebaseConfig.apiKey && firebaseConfig.projectId) {
             const app = initializeApp(firebaseConfig);
             db = getFirestore(app);
+        }
+
+        const imageModal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const downloadImageBtn = document.getElementById('downloadImageBtn');
+        const copyToast = document.getElementById('copyToast');
+
+        function closeImageModal() {
+            imageModal.classList.add('hidden');
+            modalImage.src = '';
+        }
+
+        document.getElementById('closeImageBtn').addEventListener('click', closeImageModal);
+        document.getElementById('closeImageX').addEventListener('click', closeImageModal);
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal) closeImageModal();
+        });
+
+        window.openImageModal = function(imgSrc, name) {
+            modalImage.src = imgSrc;
+            const safeName = (name || 'complaint').replace(/[^a-zA-Z0-9_-]/g, '_');
+            downloadImageBtn.href = imgSrc;
+            downloadImageBtn.download = `${safeName}_image.jpg`;
+            imageModal.classList.remove('hidden');
+        };
+
+        window.copyText = function(text, label) {
+            if (!text || text === 'N/A') return;
+            navigator.clipboard.writeText(text).then(() => {
+                copyToast.textContent = `${label} copied!`;
+                copyToast.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    copyToast.classList.add('hidden');
+                }, 1800);
+            });
+        };
+
+        function escapeAttr(str) {
+            return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
         }
 
         function getProblemBadge(problemType) {
@@ -82,6 +153,11 @@
             if (problemType === 'Withdrawal Problem') return 'bg-amber-100 text-amber-700';
             if (problemType === 'Account Problem') return 'bg-purple-100 text-purple-700';
             return 'bg-gray-100 text-gray-700';
+        }
+
+        function copyBtnHtml(value, label) {
+            if (!value) return '';
+            return `<button type="button" onclick="copyText('${escapeAttr(value)}', '${label}')" class="ml-2 px-2 py-1 text-xs font-medium bg-gray-100 hover:bg-blue-100 text-gray-700 hover:text-blue-700 border border-gray-300 transition shrink-0">Copy</button>`;
         }
 
         function renderData() {
@@ -101,75 +177,137 @@
                 return;
             }
 
-            // Render Desktop Table
+            // Desktop Table
             tbody.innerHTML = filtered.map(comp => {
                 const date = comp.timestamp ? new Date(comp.timestamp).toLocaleString() : 'N/A';
                 let imageHtml = '<span class="text-gray-400 text-xs">No Image</span>';
                 if (comp.image) {
                     const imgSrc = comp.image.startsWith('data:image') ? comp.image : `data:image/jpeg;base64,${comp.image}`;
-                    imageHtml = `<img src="${imgSrc}" class="h-14 w-14 object-cover border cursor-pointer" onclick="window.open(this.src, '_blank')" title="Click to enlarge">`;
+                    imageHtml = `<img src="${imgSrc}" class="h-14 w-14 object-cover border border-gray-300 cursor-pointer hover:opacity-80 transition" onclick="openImageModal(this.src, '${escapeAttr(comp.name)}')" title="Click to view">`;
                 }
 
                 let detailsHtml = 'N/A';
                 if (comp.amount) {
                     detailsHtml = `<span class="font-semibold text-gray-900">₹${comp.amount}</span>`;
                 } else if (comp.description) {
-                    detailsHtml = `<span class="text-xs text-gray-600 block max-w-xs whitespace-normal">${comp.description}</span>`;
+                    detailsHtml = `<span class="text-xs text-gray-700 block max-w-xs whitespace-normal">${comp.description}</span>`;
                 }
 
                 return `
                     <tr class="hover:bg-gray-50 transition">
-                        <td class="px-5 py-3.5 whitespace-nowrap text-xs text-gray-500">${date}</td>
-                        <td class="px-5 py-3.5 whitespace-nowrap text-sm font-medium text-gray-900">${comp.name || 'N/A'}</td>
-                        <td class="px-5 py-3.5 whitespace-nowrap text-sm text-gray-600">${comp.mobile || 'N/A'}</td>
-                        <td class="px-5 py-3.5 whitespace-nowrap text-sm text-gray-600">${comp.email || 'N/A'}</td>
-                        <td class="px-5 py-3.5 whitespace-nowrap text-sm text-gray-700">${comp.uid || 'N/A'}</td>
-                        <td class="px-5 py-3.5 whitespace-nowrap text-xs">
+                        <td class="px-4 py-3 whitespace-nowrap text-xs text-gray-600">${date}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">${comp.name || 'N/A'}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+                            <div class="flex items-center">
+                                <span>${comp.mobile || 'N/A'}</span>
+                                ${copyBtnHtml(comp.mobile, 'Mobile')}
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+                            <div class="flex items-center">
+                                <span>${comp.email || 'N/A'}</span>
+                                ${copyBtnHtml(comp.email, 'Email')}
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-700">
+                            <div class="flex items-center">
+                                <span>${comp.uid || 'N/A'}</span>
+                                ${copyBtnHtml(comp.uid, 'UID')}
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-xs">
                             <span class="px-2 py-1 font-medium ${getProblemBadge(comp.problemType)}">${comp.problemType || 'N/A'}</span>
                         </td>
-                        <td class="px-5 py-3.5 whitespace-nowrap text-xs">
+                        <td class="px-4 py-3 whitespace-nowrap text-xs">
                             <span class="px-2 py-1 font-medium bg-blue-50 text-blue-700">${comp.problemStatus || 'N/A'}</span>
                         </td>
-                        <td class="px-5 py-3.5 text-sm">${detailsHtml}</td>
-                        <td class="px-5 py-3.5 whitespace-nowrap text-sm text-gray-500">${imageHtml}</td>
+                        <td class="px-4 py-3 text-sm">${detailsHtml}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">${imageHtml}</td>
                     </tr>
                 `;
             }).join('');
 
-            // Render Mobile Cards
+            // Mobile Line-by-Line Table Cards (Clear, Readable Font)
             mobileList.innerHTML = filtered.map(comp => {
                 const date = comp.timestamp ? new Date(comp.timestamp).toLocaleString() : 'N/A';
-                let imageHtml = '';
+                let imageRow = '<span class="text-gray-400 text-sm">No Image</span>';
                 if (comp.image) {
                     const imgSrc = comp.image.startsWith('data:image') ? comp.image : `data:image/jpeg;base64,${comp.image}`;
-                    imageHtml = `
-                        <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
-                            <span class="text-xs font-medium text-gray-500">Uploaded Image</span>
-                            <img src="${imgSrc}" class="h-16 w-16 object-cover border cursor-pointer" onclick="window.open(this.src, '_blank')" title="Tap to view">
+                    imageRow = `
+                        <div class="flex items-center gap-3">
+                            <img src="${imgSrc}" class="h-16 w-16 object-cover border border-gray-300 cursor-pointer" onclick="openImageModal(this.src, '${escapeAttr(comp.name)}')">
+                            <button type="button" onclick="openImageModal('${escapeAttr(imgSrc)}', '${escapeAttr(comp.name)}')" class="px-3 py-1.5 text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition">View Image</button>
                         </div>
                     `;
                 }
 
                 return `
-                    <div class="bg-white p-4 shadow-sm border border-gray-200">
-                        <div class="flex items-start justify-between gap-2 mb-2">
-                            <div>
-                                <h3 class="text-sm font-bold text-gray-900">${comp.name || 'N/A'}</h3>
-                                <p class="text-[11px] text-gray-400">${date}</p>
-                            </div>
-                            <span class="px-2 py-0.5 text-[11px] font-semibold ${getProblemBadge(comp.problemType)}">${comp.problemType || 'N/A'}</span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-y-1.5 gap-x-3 text-xs text-gray-700 mt-2">
-                            <div><span class="text-gray-400">Mobile:</span> ${comp.mobile || 'N/A'}</div>
-                            <div><span class="text-gray-400">UID:</span> ${comp.uid || 'N/A'}</div>
-                            <div class="col-span-2 truncate"><span class="text-gray-400">Email:</span> ${comp.email || 'N/A'}</div>
-                            <div><span class="text-gray-400">Status:</span> <span class="font-medium text-blue-700">${comp.problemStatus || 'N/A'}</span></div>
-                            ${comp.amount ? `<div><span class="text-gray-400">Amount:</span> <span class="font-bold text-gray-900">₹${comp.amount}</span></div>` : ''}
-                        </div>
-
-                        ${comp.description ? `<div class="mt-2 p-2 bg-gray-50 text-xs text-gray-700 border border-gray-100">${comp.description}</div>` : ''}
-                        ${imageHtml}
+                    <div class="bg-white shadow-sm border border-gray-300 overflow-hidden">
+                        <table class="w-full text-sm border-collapse">
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <th class="w-1/3 bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">Date & Time</th>
+                                    <td class="px-3 py-2.5 text-gray-800">${date}</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">Name</th>
+                                    <td class="px-3 py-2.5 font-semibold text-gray-900">${comp.name || 'N/A'}</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">Mobile</th>
+                                    <td class="px-3 py-2.5 text-gray-800">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="break-all">${comp.mobile || 'N/A'}</span>
+                                            ${copyBtnHtml(comp.mobile, 'Mobile')}
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">Email</th>
+                                    <td class="px-3 py-2.5 text-gray-800">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="break-all">${comp.email || 'N/A'}</span>
+                                            ${copyBtnHtml(comp.email, 'Email')}
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">UID</th>
+                                    <td class="px-3 py-2.5 text-gray-800">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="break-all">${comp.uid || 'N/A'}</span>
+                                            ${copyBtnHtml(comp.uid, 'UID')}
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">Problem</th>
+                                    <td class="px-3 py-2.5">
+                                        <span class="inline-block px-2.5 py-0.5 text-xs font-semibold ${getProblemBadge(comp.problemType)}">${comp.problemType || 'N/A'}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">Status</th>
+                                    <td class="px-3 py-2.5">
+                                        <span class="inline-block px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700">${comp.problemStatus || 'N/A'}</span>
+                                    </td>
+                                </tr>
+                                ${comp.amount ? `
+                                <tr>
+                                    <th class="bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">Amount</th>
+                                    <td class="px-3 py-2.5 font-bold text-gray-900">₹${comp.amount}</td>
+                                </tr>` : ''}
+                                ${comp.description ? `
+                                <tr>
+                                    <th class="bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">Details</th>
+                                    <td class="px-3 py-2.5 text-gray-800">${comp.description}</td>
+                                </tr>` : ''}
+                                <tr>
+                                    <th class="bg-gray-50 px-3 py-2.5 text-left font-semibold text-gray-600">Image</th>
+                                    <td class="px-3 py-2.5">${imageRow}</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 `;
             }).join('');
