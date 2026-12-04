@@ -1,9 +1,8 @@
-// Paste your Firebase Web App config directly here
 window.FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAy9cKz41GI7fEBnDSe0j-F3o3NpgNQH_M",
+  authDomain: "aabis-boy.firebaseapp.com",
+  projectId: "aabis-boy",
+  storageBucket: "aabis-boy.firebasestorage.app",
+  messagingSenderId: "205084658627",
+  appId: "1:205084658627:web:0b768ec19f6deb57574b76"
 };
