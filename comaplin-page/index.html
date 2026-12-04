@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Support Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <header class="bg-white shadow-sm w-full py-3 px-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-center">
+            <a href="index.html" class="flex items-center">
+                <img src="logo.png" alt="Logo" class="h-10 w-auto object-contain">
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl">
+            <div class="text-center mb-8">
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800">How can we help you?</h1>
+                <p class="text-gray-500 mt-1 text-sm md:text-base">Select your problem category to submit a complaint</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="deposit-problem/index.html" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-200 hover:border-green-400 transition flex flex-col items-center text-center group">
+                    <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-gray-800">Deposit Problem</h2>
+                    <p class="text-xs text-gray-500 mt-1 mb-5">Pending, failed, or not received deposit</p>
+                    <span class="mt-auto w-full bg-green-600 group-hover:bg-green-700 text-white text-sm font-medium py-2 px-4 rounded-lg transition">Get Help &rarr;</span>
+                </a>
+
+                <a href="withdrawal-problem/index.html" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-200 hover:border-amber-400 transition flex flex-col items-center text-center group">
+                    <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-gray-800">Withdrawal Problem</h2>
+                    <p class="text-xs text-gray-500 mt-1 mb-5">Delayed, rejected, or failed withdrawal</p>
+                    <span class="mt-auto w-full bg-amber-500 group-hover:bg-amber-600 text-white text-sm font-medium py-2 px-4 rounded-lg transition">Get Help &rarr;</span>
+                </a>
+
+                <a href="account-problem/index.html" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-200 hover:border-purple-400 transition flex flex-col items-center text-center group">
+                    <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-gray-800">Account Problem</h2>
+                    <p class="text-xs text-gray-500 mt-1 mb-5">Login, blocked account, OTP, or KYC issue</p>
+                    <span class="mt-auto w-full bg-purple-600 group-hover:bg-purple-700 text-white text-sm font-medium py-2 px-4 rounded-lg transition">Get Help &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
