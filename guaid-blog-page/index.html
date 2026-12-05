@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account & Transaction Resolution Protocol</title>
+<style>
+:root{
+  --bg:#09090b;
+  --card:#141416;
+  --inner:#1d1d21;
+  --border:#26262b;
+  --text:#f5f5f4;
+  --muted:#a8a8b0;
+  --yellow:#FAFA33;
+  --yellow-text:#0a0a0a;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);line-height:1.6;padding:20px 14px 50px;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:620px;margin:0 auto}
+
+/* header - simple */
+.header{text-align:center;padding:28px 18px;background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);background:var(--inner);padding:5px 12px;border-radius:100px;margin-bottom:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+.header h1{font-size:24px;font-weight:700;line-height:1.3;margin-bottom:8px}
+.header p{font-size:14.5px;color:var(--muted);max-width:500px;margin:0 auto}
+
+/* notice */
+.notice{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--yellow);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.notice strong{color:var(--text)}
+.ci{flex-shrink:0;width:22px;height:22px;color:var(--yellow);margin-top:2px}
+
+/* step card - simple flat */
+.step{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px}
+.step-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.icon-box{width:42px;height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--inner);border:1px solid var(--border);border-radius:10px;color:var(--yellow)}
+.icon-box svg{width:22px;height:22px}
+.step-no{font-size:12px;font-weight:700;background:var(--yellow);color:var(--yellow-text);padding:2px 9px;border-radius:100px;text-transform:uppercase;letter-spacing:.3px}
+.step-top h2{font-size:17px;font-weight:600}
+.step p.desc{font-size:14.5px;color:var(--muted)}
+.step p.desc strong{color:var(--text)}
+
+/* list rows */
+.list{list-style:none;margin-top:12px;display:grid;gap:8px}
+.list li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:11px 12px;font-size:14px;color:var(--muted)}
+.list li strong{color:var(--text)}
+.list svg{width:19px;height:19px;flex-shrink:0;color:var(--yellow);margin-top:2px}
+
+/* time box */
+.time{margin-top:12px;display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:11px 12px;font-size:14px;color:var(--muted)}
+.time strong{color:var(--text)}
+.time svg{width:20px;height:20px;color:var(--yellow);flex-shrink:0}
+
+/* action */
+.action{margin-top:14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:18px 16px;text-align:center}
+.action h3{font-size:16px;margin-bottom:4px}
+.action p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+
+/* buttons - only yellow for important, normal grey for copy */
+.btn-y{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:320px;background:var(--yellow);color:var(--yellow-text);border:0;border-radius:9px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.btn-y:active{transform:scale(.99)}
+.btn-n{display:inline-flex;align-items:center;justify-content:center;background:var(--inner);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0}
+
+/* drawer */
+.drawer{max-height:0;opacity:0;overflow:hidden;transition:max-height .32s ease,opacity .28s ease,margin-top .28s ease}
+.drawer.open{max-height:240px;opacity:1;margin-top:14px}
+.drawer-in{background:var(--card);border:1px dashed #3a3a41;border-radius:9px;padding:14px}
+.small{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.copy-row{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 9px 9px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;color:var(--text);word-break:break-all}
+.msg{font-size:12.5px;color:var(--yellow);min-height:18px;margin-top:8px;opacity:0;transition:opacity .25s}
+.msg.show{opacity:1}
+
+/* safety */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.two div{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:12px}
+.two h4{font-size:13.5px;margin-bottom:3px}
+.two p{font-size:12.5px;color:var(--muted)}
+
+/* footer */
+.footer{text-align:center;font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:14px}
+
+/* left-to-right scroll animation */
+.reveal{opacity:0;transform:translateX(-48px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}
+.reveal.active{opacity:1;transform:translateX(0)}
+
+@media(max-width:520px){
+  .header h1{font-size:21px}
+  .step{padding:16px}
+  .two{grid-template-columns:1fr}
+  .copy-row{flex-direction:column;align-items:stretch;text-align:center}
+  .btn-n{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header reveal">
+    <div class="pill"><span class="dot"></span> Operations &amp; Compliance Guide</div>
+    <h1>Account &amp; Transaction Resolution Protocol</h1>
+    <p>Standardized procedural guidelines for resolving deposit settlements, withdrawal clearances, and account verification inquiries.</p>
+  </div>
+
+  <div class="notice reveal">
+    <!-- coolicons: info -->
+    <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".4" fill="currentColor"/></svg>
+    <div><strong>Mandatory Advisory:</strong> Adhere strictly to the sequential protocol outlined below for expedited ticket escalation. Never disclose confidential credentials, OTPs, or PINs.</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step reveal">
+    <div class="step-top">
+      <div class="icon-box">
+        <!-- coolicons: id-card -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/><path d="M14 9h5M14 13h5"/></svg>
+      </div>
+      <div><span class="step-no">Step 01</span><h2>Compile Required Documentation</h2></div>
+    </div>
+    <p class="desc">Prior to initiating a formal inquiry, ensure the following verification records are readily accessible:</p>
+    <ul class="list">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1-3 3.5-4.5 7-4.5s6 1.5 7 4.5"/></svg>
+        <span><strong>Account / User Identifier:</strong> Your registered client profile ID or primary account number.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9.5 8h5M9.5 12h5"/></svg>
+        <span><strong>UTR / Reference Number:</strong> The 12-digit Unique Transaction Reference issued on your payment receipt.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 18l5-5 3.5 3.5 2.5-2.5 4 4"/></svg>
+        <span><strong>Transaction Remittance Proof:</strong> An unedited, high-legibility screenshot displaying timestamp, amount, and status.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step reveal">
+    <div class="step-top">
+      <div class="icon-box">
+        <!-- coolicons: clock -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      </div>
+      <div><span class="step-no">Step 02</span><h2>Verify Standard Settlement Window</h2></div>
+    </div>
+    <p class="desc">Interbank clearing cycles and automated gateway reconciliation may introduce temporary latency in ledger updates.</p>
+    <div class="time">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      <span>Allow a mandatory <strong>2 to 24-hour</strong> settlement period prior to escalating an unresolved transaction.</span>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step reveal">
+    <div class="step-top">
+      <div class="icon-box">
+        <!-- coolicons: headset / support -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="12" width="4" height="6" rx="1.5"/><rect x="17" y="12" width="4" height="6" rx="1.5"/><path d="M19 19a4 4 0 0 1-4 3h-2"/></svg>
+      </div>
+      <div><span class="step-no">Step 03</span><h2>Submit Escalation via Authorized Helpdesk</h2></div>
+    </div>
+    <p class="desc">Transmit verification records exclusively through your platform's <strong>authenticated and verified</strong> support portal.</p>
+
+    <div class="action">
+      <h3>Authorized Resolution Desk</h3>
+      <p>Select the action below to reveal the designated support portal endpoint:</p>
+      <button class="btn-y" onclick="togglePortal()"><span id="toggleTxt">Reveal Support Endpoint</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="drawer" class="drawer">
+        <div class="drawer-in">
+          <div class="small">Copy the authorized portal address below and navigate via a secure browser session:</div>
+          <div class="copy-row">
+            <span id="portalText">support.your-official-domain.com</span>
+            <button class="btn-n" id="copyBtn" onclick="copyAddress()">
+              <!-- coolicons: copy -->
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              &nbsp;<span id="copyLbl">Copy</span>
+            </button>
+          </div>
+          <div id="copyMsg" class="msg">Copied to clipboard. Authenticate domain validity prior to submission.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step reveal">
+    <div class="step-top">
+      <div class="icon-box">
+        <!-- coolicons: shield -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+      </div>
+      <div><span class="step-no">Compliance</span><h2>Security &amp; Escalation Directives</h2></div>
+    </div>
+    <div class="two">
+      <div><h4>Zero-Credential Disclosure</h4><p>Authorized personnel will never solicit passwords, MPINs, or One-Time Passcodes (OTPs).</p></div>
+      <div><h4>Single-Ticket Governance</h4><p>Refrain from submitting duplicate inquiries for identical UTRs to prevent queue delays.</p></div>
+    </div>
+  </div>
+
+  <div class="footer reveal">
+    <strong>Legal Disclaimer:</strong> Independent informational protocol template. Always validate official domain certificates prior to transmitting sensitive records.<br>Icons: coolicons — github.com/krystonschwarze/coolicons
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var els=document.querySelectorAll(".reveal");
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add("active");
+      }else if(e.boundingClientRect.top>0){
+        e.target.classList.remove("active");
+      }
+    });
+  },{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+  els.forEach(function(el,i){
+    if(i<3){el.style.transitionDelay=(i*80)+"ms";}
+    io.observe(el);
+  });
+});
+function togglePortal(){
+  var d=document.getElementById("drawer");
+  var t=document.getElementById("toggleTxt");
+  var open=d.classList.toggle("open");
+  t.textContent=open?"Conceal Support Endpoint":"Reveal Support Endpoint";
+}
+function copyAddress(){
+  var txt=document.getElementById("portalText").innerText;
+  var msg=document.getElementById("copyMsg");
+  var btn=document.getElementById("copyBtn");
+  var lbl=document.getElementById("copyLbl");
+  function done(){msg.classList.add("show");lbl.textContent="Copied";btn.style.borderColor="#FAFA33";setTimeout(function(){msg.classList.remove("show");lbl.textContent="Copy";btn.style.borderColor="";},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else{fallback();}
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}
+}
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6536c82ff8c4701',t:'MTc5NjQ3NzYxOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6536c82ff8c4701',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
