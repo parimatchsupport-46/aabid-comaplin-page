@@ -21,6 +21,25 @@
             <div id="totalCount" class="text-sm font-semibold text-gray-600">Total: 0</div>
         </div>
 
+        <!-- WhatsApp Contact Setting -->
+        <div class="bg-white p-4 shadow-sm border border-gray-200 mb-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-5 h-5 fill-current">
+                        <path d="M16.002 3C8.832 3 3 8.832 3 16.002c0 2.293.602 4.53 1.744 6.5L3 29l6.678-1.716a12.94 12.94 0 006.324 1.646h.005C23.176 28.93 29 23.098 29 15.928 29 8.832 23.172 3 16.002 3zm0 23.68h-.004a10.74 10.74 0 01-5.48-1.5l-.393-.233-3.963 1.018 1.058-3.86-.256-.407a10.73 10.73 0 01-1.646-5.696c0-5.932 4.828-10.76 10.764-10.76 2.875 0 5.576 1.12 7.608 3.153a10.69 10.69 0 013.15 7.61c0 5.933-4.828 10.675-10.838 10.675zm5.898-8.048c-.323-.162-1.912-.944-2.208-1.052-.296-.108-.512-.162-.727.162-.215.323-.834 1.052-1.023 1.268-.188.215-.377.242-.7.08-.323-.162-1.364-.503-2.598-1.603-.96-.856-1.608-1.913-1.797-2.236-.188-.323-.02-.498.142-.66.145-.145.323-.377.485-.566.162-.188.215-.323.323-.538.108-.215.054-.404-.027-.566-.08-.162-.727-1.752-.996-2.4-.262-.63-.53-.544-.727-.554l-.62-.01c-.215 0-.566.08-.862.404-.296.323-1.13 1.105-1.13 2.695s1.158 3.126 1.32 3.342c.161.215 2.278 3.48 5.52 4.88.771.333 1.373.532 1.842.68.774.246 1.478.211 2.035.128.62-.093 1.912-.781 2.181-1.536.27-.754.27-1.4.189-1.536-.081-.135-.296-.215-.62-.377z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-gray-800">WhatsApp Contact Number</h3>
+                    <p class="text-xs text-gray-500">Shown on User Panel for direct WhatsApp support</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="tel" id="whatsappNumberInput" placeholder="e.g. 919876543210" class="flex-1 sm:w-52 border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+                <button type="button" id="saveWhatsappBtn" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-2 text-sm font-semibold transition shrink-0">Save</button>
+            </div>
+        </div>
+
         <!-- Category Filter Tabs -->
         <div class="flex flex-wrap gap-2 mb-4" id="filterTabs">
             <button data-filter="All" class="filter-btn px-3.5 py-2 text-xs sm:text-sm font-medium bg-blue-600 text-white transition">All</button>
@@ -95,7 +114,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, doc, setDoc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = window.FIREBASE_CONFIG || {};
         let db = null;
@@ -348,7 +367,42 @@
             });
         });
 
-        document.addEventListener('DOMContentLoaded', startRealtimeListener);
+        document.addEventListener('DOMContentLoaded', () => {
+            startRealtimeListener();
+
+            const waInput = document.getElementById('whatsappNumberInput');
+            const saveWaBtn = document.getElementById('saveWhatsappBtn');
+
+            if (db) {
+                onSnapshot(doc(db, 'settings', 'whatsapp'), (docSnap) => {
+                    if (docSnap.exists() && docSnap.data().number) {
+                        waInput.value = docSnap.data().number;
+                    }
+                });
+
+                saveWaBtn.addEventListener('click', async () => {
+                    const num = waInput.value.replace(/\D/g, '');
+                    saveWaBtn.disabled = true;
+                    saveWaBtn.textContent = 'Saving...';
+                    try {
+                        await setDoc(doc(db, 'settings', 'whatsapp'), {
+                            number: num,
+                            updatedAt: new Date().toISOString()
+                        });
+                        copyToast.textContent = num ? 'WhatsApp number saved!' : 'WhatsApp button hidden!';
+                        copyToast.classList.remove('hidden');
+                        clearTimeout(toastTimer);
+                        toastTimer = setTimeout(() => copyToast.classList.add('hidden'), 2000);
+                    } catch (err) {
+                        console.error('Error saving WhatsApp number:', err);
+                        alert('Error saving WhatsApp number. Check Firestore rules.');
+                    } finally {
+                        saveWaBtn.disabled = false;
+                        saveWaBtn.textContent = 'Save';
+                    }
+                });
+            }
+        });
     </script>
 </body>
 </html>
