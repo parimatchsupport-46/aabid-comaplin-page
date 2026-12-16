@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // User complaints collection (User Panel creates, Admin Panel reads in real-time)
+    match /complaints/{document=**} {
+      allow read, create: if true;
+      allow update, delete: if false;
+    }
+
+    // Settings collection (Admin Panel saves WhatsApp number, User Panel reads in real-time)
+    match /settings/{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
