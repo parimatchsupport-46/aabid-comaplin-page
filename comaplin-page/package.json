@@ -1,8 +1,0 @@
-{
-  "name": "comaplin-page",
-  "version": "1.0.0",
-  "description": "User & Admin Complaint Panel powered by Firebase Firestore",
-  "scripts": {
-    "build": "node generate-config.js"
-  }
-}
